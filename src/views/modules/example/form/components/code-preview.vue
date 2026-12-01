@@ -81,7 +81,7 @@ export default {
     border-radius: 0 0 10px 10px;
     &.is-expanded {
       position: sticky;
-      bottom: -15px;
+      bottom: -10px;
       z-index: 1;
     }
   }
