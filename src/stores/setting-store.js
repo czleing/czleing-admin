@@ -65,11 +65,11 @@ const themes = [
       bgImage: 'page-bg-5.jpg',
       isDiy: true,
       token: {
-        colorPrimary: '#0099ff',
+        colorPrimary: '#1677ff',
         colorError: '#c84e4e',
         colorWarning: '#e2b14c',
         colorSuccess: '#3dbd3e',
-        colorInfo: '#0099ff',
+        colorInfo: '#1677ff',
       }
     }
   }

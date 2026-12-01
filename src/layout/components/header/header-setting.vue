@@ -36,11 +36,15 @@
           </Field>
           <div v-if="settingStore.theme.isDiy">
             <div class="theme-diy flex-y pl15">
-              <div class="flex-x-around gap2 mb8">
-                <span v-for="color in colorsRainbow" :key="color" class="color-box pointer" :style="{ backgroundColor: color }" @click="settingStore.theme.token.colorPrimary = color" />
-              </div>
-              <div class="flex-x-around gap2 mb8">
-                <span v-for="color in colorsTypeBar" :key="color" class="color-box pointer" :style="{ backgroundColor: color }" @click="settingStore.theme.token.colorPrimary = color" />
+              <div class="flex-x-around flex-wrap gap10 mb8">
+                <span
+                  v-for="color in colorsTheme"
+                  :key="color"
+                  class="color-box pointer"
+                  :class="{'is-selected': color === settingStore.theme.token.colorPrimary}"
+                  :style="{ backgroundColor: color }"
+                  @click="setThemeColor(color)"
+                />
               </div>
               <div v-for="[key, value] in Object.entries(settingStore.theme.token)" class="theme-diy__item flex-x-between gap10">
                 <div class="label">
@@ -49,7 +53,7 @@
                     {{ $t('frame.usePrimaryColor') }}
                   </span>
                 </div>
-                <input type="color" :value="settingStore.theme.token[key]" class="value" @input="e => handleColorInput(e, key)" />
+                <input type="color" :value="settingStore.theme.token[key]" class="value" @input="e => handleTokenChange(e.target.value, key)" />
               </div>
             </div>
           </div>
@@ -231,7 +235,7 @@ import Field from './field.vue'
 import Left from './icons/left.vue'
 import TopLeft from './icons/top-left.vue'
 import Top from './icons/top.vue'
-import { colorsRainbow, colorsTypeBar } from '@/utils/color.constants.js'
+import { colorsTheme } from '@/utils/color.constants.js'
 
 
 const settingStore = useSettingStore()
@@ -321,14 +325,18 @@ const handleChange = name => {
 const handleLocalChange = lc => {
   settingStore.setLocale(lc)
 }
+const setThemeColor = (color) => {
+  settingStore.theme.token.colorPrimary = color
+  settingStore.theme.token.colorInfo = color
+}
 const onSwitchPageTitleChange = (checked) => {
   document.title = (checked ? route.meta?.title + ' | ' : '') + settings.websiteInfo.systemName
 }
 let timer = null
-const handleColorInput = (e, key) => {
+const handleTokenChange = (value, key) => {
   clearTimeout(timer)
   timer = setTimeout(() => {
-    settingStore.theme.token[key] = e.target.value
+    settingStore.theme.token[key] = value
   }, 2000)
 }
 const onModeChange = async (e, newMode) => {
@@ -401,6 +409,9 @@ watch(
       border-color: var(--ant-colorBorderSecondary);
       background-color: var(--ant-colorBgContainer);
     }
+  }
+  .is-selected {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ant-colorPrimary) 30%, transparent);
   }
 }
 </style>
